@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -19,9 +18,11 @@ header{padding:28px 20px 16px;max-width:860px;margin:auto}
 h1{font:700 30px/1.25 "Noto Serif TC","Songti TC",Georgia,serif;margin:10px 0 4px}
 .sub{color:var(--mute);font-style:italic;font-family:Georgia,serif}
 nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
-nav div{max-width:860px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:10px 20px}
+nav div{max-width:860px;margin:auto;display:flex;align-items:center;gap:8px;overflow-x:auto;padding:10px 20px}
 nav a{white-space:nowrap;padding:6px 14px;border-radius:99px;background:var(--g2);color:var(--g);text-decoration:none;font-size:14px;font-weight:600}
 nav a.on{background:var(--g);color:var(--bg)}
+nav .gl{white-space:nowrap;font-size:12px;font-weight:700;color:var(--mute);margin-left:6px;padding-left:12px;border-left:2px solid var(--line)}
+nav .gl:first-child{margin-left:0;padding-left:0;border-left:0}
 main{max-width:860px;margin:auto;padding:20px}
 .lead{background:var(--g2);border-radius:16px;padding:16px 18px;margin-bottom:18px}
 .lead b{color:var(--g)}
@@ -50,7 +51,6 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:24px}
 <script>
 var L={
 page:["📣","粉專","邀朋友追蹤粉專","https://www.facebook.com/profile.php?id=61594897846655"],
-page2:["💚","加入粉專","邀朋友加入粉專","https://www.facebook.com/share/1FizhUVapS/"],
 join:["👋","加入社團","邀朋友加入社團連結","https://www.facebook.com/groups/2170111843919633"],
 pin:["📌","社團置頂公告","","https://www.facebook.com/groups/2170111843919633/permalink"],
 drive:["📁","共享資料夾","Google Drive","https://drive.google.com/drive/folders/1GvlLeLL-8E3-uR_4SRuwl9H7q_Xhkd8o"],
@@ -63,31 +63,35 @@ team:["🛠️","工作團隊問卷","","https://forms.gle/PFNo9Qo88j5GYYGk6"],
 eva1:["📝","Eva 版問卷｜屋主","給針對 001、002 屋主使用","https://forms.gle/es4CjeSSgqdYABgQ8"],
 eva2:["📝","Eva 版問卷｜居民","給已填過第一輪問卷的居民使用","https://forms.gle/oyEYj7qPX1U2UMoo7"],
 expert:["🌟","達人問卷","","https://forms.gle/uSszHXC1AscwXeHb8"],
+all3:["📊","問卷 01+02+03 彙整","包含 03 團隊人力資源分佈・Google Sheets","https://docs.google.com/spreadsheets/d/1z-pCBtUoPNGVdhsURPPVFRbTeRmtK05JMBrUMsF10xo/edit?usp=drivesdk"],
+fund:["🗄️","Funding Member（舊）","早期成員的 commitment・已由核心團隊問卷取代，保留供參考","https://docs.google.com/spreadsheets/d/1CVPEYTxtDJRFgH2XIVbXq3W3SRtNAutZ/edit?usp=drivesdk&ouid=111977161305087587263&rtpof=true&sd=true"],
 date:["💞","第一屆線上交友會 2026 問卷","","https://forms.gle/jUn7CSf3jzZavGV49"],
 dateR:["📊","交友會問卷回覆","Google Sheets","https://docs.google.com/spreadsheets/d/10pY4bYWdkNzsVgIwa6ecWjanf-AjXZBnl3z4x66gM0c/edit?gid=1455211312#gid=1455211312"],
 q:["🔍","入社團審核問題","","https://www.facebook.com/groups/2170111843919633/membership_questions"],
 rules:["📜","社團版規","","https://www.facebook.com/groups/2170111843919633/manage_rules"]
 };
 var P=[
-{id:"home",n:"總覽",d:"所有連結一次看。點上方分頁進入各團隊專屬導覽。",s:[["對外邀請",["page","join","page2"]],["每週會議",["sprint","meet"]],["社團管理",["pin","comm","q","rules"]],["共享資料",["drive"]],["問卷",["owner","res","team","eva1","eva2","expert"]],["線上交友會",["date","dateR"]]]},
-{id:"marketing",n:"行銷／社交媒體／美術／室內",d:"對外宣傳、貼文與邀請連結。",s:[["推廣",["page","join","pin"]],["社團",["comm","rules"]],["素材",["drive"]]]},
-{id:"meeting",n:"會議群・提議提案",d:"會議與提案常用入口。",s:[["每週會議",["sprint","meet"]],["常用",["pin","drive","comm"]]]},
-{id:"admin",n:"行政財務組",d:"社團審核、規範與資料管理。",s:[["審核與規範",["q","rules","pin"]],["資料",["drive","dateR"]]]},
-{id:"eng",n:"工程開發部",d:"資料與回覆數據。",s:[["資料",["drive","dateR"]],["社團",["comm"]]]},
-{id:"product",n:"7C 內涵產品規劃組",d:"各類問卷與規劃資料。",s:[["問卷",["owner","res","team","eva1","eva2","expert"]],["資料",["drive","dateR"]]]},
-{id:"biz",n:"商務開發組",d:"屋主端接洽與問卷。",s:[["屋主",["owner","eva1"]],["資料",["drive","page"]]]},
-{id:"art",n:"美術設計組",d:"設計素材與對外頁面。",s:[["素材",["drive"]],["頁面",["page","comm"]]]},
-{id:"events",n:"活動・交友會",d:"第一屆線上交友會。",s:[["報名與數據",["date","dateR"]],["宣傳",["page","join"]]]}
+{id:"home",g:"Juny有話說",n:"(公告) Announcement",d:"所有連結一次看。點上方分頁進入各組導覽。",s:[["對外邀請",["page","join"]],["每週會議",["sprint","meet"]],["社團管理",["pin","comm","q","rules"]],["共享資料",["drive"]],["問卷",["owner","res","team","eva1","eva2","expert"]],["問卷彙整",["all3","fund"]],["線上交友會",["date","dateR"]]]},
+{id:"meeting",g:"各組對接",n:"(匯報) 會議提案",d:"會議、提案常用入口，並收錄 7C 內涵產品規劃、商務開發的問卷與彙整資料。",s:[["每週會議",["sprint","meet"]],["常用",["pin","drive","comm"]],["問卷（7C 內涵產品規劃・商務開發）",["owner","res","team","eva1","eva2","expert"]],["問卷彙整",["all3","fund"]]]},
+{id:"marketing",g:"各組討論",n:"(討論) 行銷社群組",d:"對外宣傳、貼文與邀請連結，並收錄線上交友會活動。",s:[["推廣",["page","join","pin"]],["社團",["comm","rules"]],["素材",["drive"]],["線上交友會",["date","dateR"]]]},
+{id:"eng",g:"各組討論",n:"(討論) 工程開發組",d:"資料與回覆數據。",s:[["資料",["drive","dateR"]],["社團",["comm"]]]},
+{id:"admin",g:"各組討論",n:"(討論) 行政財務組",d:"社團審核、規範與資料管理。",s:[["審核與規範",["q","rules","pin"]],["資料",["drive","dateR"]]]},
+{id:"art",g:"版本控制",n:"(暫存) 美術設計",d:"設計素材與對外頁面。",s:[["素材",["drive"]],["頁面",["page","comm"]]]},
+{id:"rest",g:"關心交流",n:"(工作禁入) 休息室",d:"放鬆聊天、關心彼此的空間。工作話題請留在其他頻道。",s:[["交流",["comm"]]]}
 ];
+var A={product:"meeting",biz:"meeting",events:"marketing"};
 var nav=document.getElementById("nav"),main=document.getElementById("main");
-nav.innerHTML=P.map(function(p){return '<a href="#'+p.id+'" data-id="'+p.id+'">'+p.n+'</a>'}).join("");
+var nh="",lg="";
+P.forEach(function(p){if(p.g!==lg){nh+='<span class="gl">'+p.g+'</span>';lg=p.g}nh+='<a href="#'+p.id+'" data-id="'+p.id+'">'+p.n+'</a>'});
+nav.innerHTML=nh;
 function card(k){var x=L[k];return '<a class="l" href="'+x[3]+'" target="_blank" rel="noopener"><span>'+x[0]+'</span> <b>'+x[1]+'</b>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</a>'}
 function render(){
-var id=location.hash.slice(1)||"home",p=P.filter(function(q){return q.id===id})[0]||P[0];
-Array.prototype.forEach.call(nav.children,function(a){a.className=a.dataset.id===p.id?"on":""});
+var id=location.hash.slice(1)||"home";id=A[id]||id;
+var p=P.filter(function(q){return q.id===id})[0]||P[0];
+Array.prototype.forEach.call(nav.querySelectorAll("a"),function(a){a.className=a.dataset.id===p.id?"on":""});
 var h='<div class="lead"><b>'+p.n+'</b><br>'+p.d+'</div>';
 p.s.forEach(function(s){h+='<h2>'+s[0]+'</h2><div class="grid">'+s[1].map(card).join("")+'</div>'});
-if(p.id==="home"){h+='<h2>各團隊導覽</h2><div class="tiles">'+P.slice(1).map(function(q){return '<a class="t" href="#'+q.id+'"><b>'+q.n+'</b><small>'+q.d+'</small></a>'}).join("")+'</div>'}
+if(p.id==="home"){h+='<h2>各組導覽</h2><div class="tiles">'+P.slice(1).map(function(q){return '<a class="t" href="#'+q.id+'"><b>'+q.n+'</b><small>'+q.g+'</small></a>'}).join("")+'</div>'}
 main.innerHTML=h;window.scrollTo(0,0)}
 window.addEventListener("hashchange",render);render();
 </script>
