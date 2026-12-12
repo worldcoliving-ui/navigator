@@ -18,11 +18,9 @@ header{padding:28px 20px 16px;max-width:860px;margin:auto}
 h1{font:700 30px/1.25 "Noto Serif TC","Songti TC",Georgia,serif;margin:10px 0 4px}
 .sub{color:var(--mute);font-style:italic;font-family:Georgia,serif}
 nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
-nav div{max-width:860px;margin:auto;display:flex;align-items:center;gap:8px;overflow-x:auto;padding:10px 20px}
+nav div{max-width:860px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:10px 20px}
 nav a{white-space:nowrap;padding:6px 14px;border-radius:99px;background:var(--g2);color:var(--g);text-decoration:none;font-size:14px;font-weight:600}
 nav a.on{background:var(--g);color:var(--bg)}
-nav .gl{white-space:nowrap;font-size:12px;font-weight:700;color:var(--mute);margin-left:6px;padding-left:12px;border-left:2px solid var(--line)}
-nav .gl:first-child{margin-left:0;padding-left:0;border-left:0}
 main{max-width:860px;margin:auto;padding:20px}
 .lead{background:var(--g2);border-radius:16px;padding:16px 18px;margin-bottom:18px}
 .lead b{color:var(--g)}
@@ -32,10 +30,17 @@ main{max-width:860px;margin:auto;padding:20px}
 .l small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .l span{font-size:20px}
 h2{font:700 18px "Noto Serif TC",Georgia,serif;color:var(--g);margin:26px 0 10px;border-left:4px solid var(--o);padding-left:10px}
-.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
-.t{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink)}
-.t b{display:block;color:var(--g)}
-.t small{color:var(--mute)}
+.gs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.gc{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+a.gc:active{border-color:var(--g)}
+.gc h3{margin:0 0 6px;font-size:16px;color:var(--g)}
+.gc h3 small{color:var(--mute);font-weight:400;font-size:12px;margin-left:6px}
+.gc p{margin:4px 0;font-size:14px}
+.gc p i{font-style:normal;font-weight:700;color:var(--o);margin-right:6px}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 36px;margin:0}
+.rules li{margin:6px 0;font-size:15px}
+.rules b{color:var(--g)}
+.sep{margin:34px 0 0;padding:10px 14px;border-radius:12px;background:var(--g);color:var(--bg);font-weight:700;text-align:center}
 footer{text-align:center;color:var(--mute);font-size:12px;padding:24px}
 </style>
 </head>
@@ -53,6 +58,7 @@ var L={
 web:["🌐","官網","worldcoliving.com・內容確認前請勿對外分享","https://www.worldcoliving.com/"],
 page:["📣","粉專","邀朋友追蹤粉專","https://www.facebook.com/profile.php?id=61594897846655"],
 ig:["📸","Instagram","邀朋友追蹤 IG","https://www.instagram.com/worldcoliving"],
+yt:["▶️","YouTube","邀朋友訂閱頻道","https://youtube.com/@worldcolivinghome"],
 join:["👋","加入社團","邀朋友加入社團連結","https://www.facebook.com/groups/2170111843919633"],
 event2:["🌍","第二次線上交流會","12/19（六）歐洲 15:00–16:30・歡迎分享與參加","https://www.facebook.com/share/p/18oWRuXpLf/?mibextid=wwXIfr"],
 pin:["📌","社團置頂公告","","https://www.facebook.com/groups/2170111843919633/permalink"],
@@ -74,27 +80,48 @@ q:["🔍","入社團審核問題","","https://www.facebook.com/groups/2170111843
 rules:["📜","社團版規","","https://www.facebook.com/groups/2170111843919633/manage_rules"]
 };
 var P=[
-{id:"home",g:"Juny有話說",n:"(公告) Announcement",d:"所有連結一次看。點上方分頁進入各組導覽。",s:[["官網（內部預覽）",["web"]],["對外邀請",["page","ig","join","event2"]],["每週會議",["sprint","meet"]],["社團管理",["pin","comm","q","rules"]],["共享資料",["drive"]],["問卷",["owner","res","team","eva1","eva2","expert"]],["問卷彙整",["all3","fund"]],["線上交友會",["date","dateR"]]]},
-{id:"meeting",g:"各組對接",n:"(匯報) 會議提案",d:"會議、提案常用入口，並收錄 7C 內涵產品規劃、商務開發的問卷與彙整資料。",s:[["每週會議",["sprint","meet"]],["常用",["pin","drive","comm"]],["問卷（7C 內涵產品規劃・商務開發）",["owner","res","team","eva1","eva2","expert"]],["問卷彙整",["all3","fund"]]]},
-{id:"marketing",g:"各組討論",n:"(討論) 行銷社群組",d:"對外宣傳、貼文與邀請連結，並收錄線上交友會活動。",s:[["推廣",["page","ig","join","event2","pin"]],["社團",["comm","rules"]],["素材",["drive"]],["線上交友會",["date","dateR"]]]},
-{id:"eng",g:"各組討論",n:"(討論) 工程開發組",d:"官網、資料與回覆數據。",s:[["官網（內部預覽）",["web"]],["資料",["drive","dateR"]],["社團",["comm"]]]},
-{id:"admin",g:"各組討論",n:"(討論) 行政財務組",d:"社團審核、規範與資料管理。",s:[["審核與規範",["q","rules","pin"]],["資料",["drive","dateR"]]]},
-{id:"art",g:"版本控制",n:"(暫存) 美術設計",d:"設計素材與對外頁面。",s:[["素材",["drive"]],["頁面",["page","comm"]]]},
-{id:"rest",g:"關心交流",n:"(工作禁入) 休息室",d:"放鬆聊天、關心彼此的空間。工作話題請留在其他頻道。",s:[["交流",["comm"]]]}
+{id:"home",n:"Announcements",d:"歡迎加入團隊！為了讓大家溝通更順暢、資訊不漏接，請依照以下各群組的功能定位進行發言與協作。各類連結彙整在頁面下方。",s:[["官網（內部預覽）",["web"]],["對外邀請",["page","ig","yt","join","event2"]],["每週會議",["sprint","meet"]],["社團管理",["pin","comm","q","rules"]],["共享資料",["drive"]],["問卷",["owner","res","team","eva1","eva2","expert"]],["問卷彙整",["all3","fund"]],["線上交友會",["date","dateR"]]]},
+{id:"meeting",n:"團隊協作",d:"跨組議題、每月例會提案與臨時會議（各組對接人）。並收錄 7C 內涵產品規劃、商務開發的問卷與彙整資料。",s:[["每週會議",["sprint","meet"]],["常用",["pin","drive","comm"]],["問卷（7C 內涵產品規劃・商務開發）",["owner","res","team","eva1","eva2","expert"]],["問卷彙整",["all3","fund"]]]},
+{id:"admin",n:"行政財務組",d:"會議紀錄、Google Meet 安排、Database、個資保護、資料分析與財務行政。",s:[["審核與規範",["q","rules","pin"]],["資料",["drive","dateR"]]]},
+{id:"marketing",n:"行銷社群組",d:"會員、屋主、達人、居民溝通與活動籌辦，含對外宣傳與線上交友會。",s:[["推廣",["page","ig","yt","join","event2","pin"]],["社團",["comm","rules"]],["素材",["drive"]],["線上交友會",["date","dateR"]]]},
+{id:"eng",n:"工程開發組",d:"系統開發、網站與技術維護、社群帳號初始與重大設定。",s:[["官網（內部預覽）",["web"]],["資料",["drive","dateR"]],["社團",["comm"]]]},
+{id:"art",n:"美術設計組",d:"海報、Banner、社群圖文等視覺設計與素材。",s:[["素材",["drive"]],["頁面",["page","comm"]]]},
+{id:"rest",n:"交流小天地",d:"非公事交流、生日祝福、旅遊見聞。嚴禁談論公事，放鬆聊天！",s:[["交流",["comm"]]]}
+];
+var G=[
+{e:"📢",n:"Announcements（官方布達）",id:"",r:[["內容","重要決策與正式公告"],["負責","Juny 統一發布（全員）"],["規則","看到請按讚（👍）表示已讀；若有事項需全體知悉，請先私訊 Juny 確認後由其統一發布。"]]},
+{e:"🤝",n:"團隊協作（綜合大廳 / 會議提案）",id:"meeting",r:[["內容","跨組議題討論、每月例會提案、緊急臨時會議召集"],["對象","各組負責對接人"],["規則","原 General 與會議提案功能整合於此。每月固定開 1 次會，有急事可在此發起臨時會議。每週日晚間八點於工作推進週報更新。"]]},
+{e:"📊",n:"行政財務組（後勤與數據）",id:"admin",r:[["內容","會議紀錄、Google Meet 安排、Database、個資保護、資料分析與財務行政"],["負責","Roger 主責"]]},
+{e:"📣",n:"行銷社群組（對外營運）",id:"marketing",r:[["內容","會員、屋主、達人、居民溝通與活動籌辦"],["負責","Sammie、Vicky、Juny 等行銷成員"],["規則","若活動或營運需要跨組支援，請在群內標註告知 Juny & Roger 進行協調。"]]},
+{e:"💻",n:"工程開發組（技術開發）",id:"eng",r:[["內容","系統開發、網站與技術維護討論、社群帳號初始或重大設定"],["對象","工程開發團隊"],["負責","Chloe 主責"]]},
+{e:"🎨",n:"美術設計組（視覺素材）",id:"art",r:[["內容","海報、Banner、社群圖文等純視覺設計討論"],["規則","僅討論設計與素材產出，避免雜訊（目前開放自由加入）。"]]},
+{e:"☕",n:"交流小天地（輕鬆休息室）",id:"rest",r:[["內容","非公事交流、生日祝福、旅遊見聞、趣聞分享"],["規則","<b>嚴禁談論公事</b>！歡迎大家在這裡放鬆聊天、增進感情。"]]}
+];
+var R=[
+"<b>看公告要按讚</b>：Announcements 出現新訊息時，務必按 👍 確認收到。",
+"<b>設計與營運分流</b>：做圖找「美術設計組」、辦活動找「行銷社群組」，避免洗版。",
+"<b>跨組支援找窗口</b>：需要跨組資源時，統一在「團隊協作」標註 Juny 與 Roger 協調。",
+"<b>公私分明</b>：生活趣事請直接發到「交流小天地」，把工作群組留給專案討論。",
+"<b>超連結彙整</b>：往下滑就是各類連結。"
 ];
 var A={product:"meeting",biz:"meeting",events:"marketing"};
 var nav=document.getElementById("nav"),main=document.getElementById("main");
-var nh="",lg="";
-P.forEach(function(p){if(p.g!==lg){nh+='<span class="gl">'+p.g+'</span>';lg=p.g}nh+='<a href="#'+p.id+'" data-id="'+p.id+'">'+p.n+'</a>'});
-nav.innerHTML=nh;
+nav.innerHTML=P.map(function(p){return '<a href="#'+p.id+'" data-id="'+p.id+'">'+p.n+'</a>'}).join("");
 function card(k){var x=L[k];return '<a class="l" href="'+x[3]+'" target="_blank" rel="noopener"><span>'+x[0]+'</span> <b>'+x[1]+'</b>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</a>'}
+function guide(){
+var h='<h2>群組功能與使用規則</h2><div class="gs">'+G.map(function(g){
+var inner='<h3>'+g.e+' '+g.n+(g.id?'<small>前往頁籤 ›</small>':'')+'</h3>'+g.r.map(function(r){return '<p><i>'+r[0]+'</i>'+r[1]+'</p>'}).join("");
+return g.id?'<a class="gc" href="#'+g.id+'">'+inner+'</a>':'<div class="gc">'+inner+'</div>'}).join("")+'</div>';
+h+='<h2>💡 團隊快速守則</h2><ol class="rules">'+R.map(function(t){return '<li>'+t+'</li>'}).join("")+'</ol>';
+h+='<div class="sep">🔗 連結彙整</div>';
+return h}
 function render(){
 var id=location.hash.slice(1)||"home";id=A[id]||id;
 var p=P.filter(function(q){return q.id===id})[0]||P[0];
 Array.prototype.forEach.call(nav.querySelectorAll("a"),function(a){a.className=a.dataset.id===p.id?"on":""});
 var h='<div class="lead"><b>'+p.n+'</b><br>'+p.d+'</div>';
+if(p.id==="home"){h+=guide()}
 p.s.forEach(function(s){h+='<h2>'+s[0]+'</h2><div class="grid">'+s[1].map(card).join("")+'</div>'});
-if(p.id==="home"){h+='<h2>各組導覽</h2><div class="tiles">'+P.slice(1).map(function(q){return '<a class="t" href="#'+q.id+'"><b>'+q.n+'</b><small>'+q.g+'</small></a>'}).join("")+'</div>'}
 main.innerHTML=h;window.scrollTo(0,0)}
 window.addEventListener("hashchange",render);render();
 </script>
